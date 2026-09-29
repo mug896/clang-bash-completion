@@ -79,22 +79,22 @@ _clang()
 
     elif [[ $cur == -*[[*?]* ]]; then
         if [[ $cc1 == true || $prev == -Xclang ]]; then
-            words=$( $cmd -cc1 --help | sed -En 's/^[ ]{,10}(-[[:alnum:]_+-]+=?).*/\1/p' )
+            words=$( $cmd -cc1 --help 2> /dev/null | sed -En 's/^[ ]{,10}(-[[:alnum:]_+-]+=?).*/\1/p' )
         else
-            words=$( $cmd --autocomplete="-" | sed -E 's/([ \t=]).*$/\1/' )
+            words=$( $cmd --autocomplete="-" 2> /dev/null | sed -E 's/([ \t=]).*$/\1/' )
         fi
         _clang_search
 
     elif [[ $cur == -* ]]; then
         if [[ $cc1 == true || $prev == -Xclang ]]; then
-            words=$( $cmd -cc1 --help | sed -En 's/^[ ]{,10}(-[[:alnum:]_+-]+=?).*/\1/p' )
+            words=$( $cmd -cc1 --help 2> /dev/null | sed -En 's/^[ ]{,10}(-[[:alnum:]_+-]+=?).*/\1/p' )
         else
-            words=$( $cmd --autocomplete="$cur" | gawk '{print $1}' )
+            words=$( $cmd --autocomplete="$cur" 2> /dev/null | gawk '{print $1}' )
             words+=$'\n--autocomplete='
         fi
 
     elif [[ $prev == --target ]]; then
-        words=$( $cmd --print-targets | gawk 'NR == 1 {next} {print $1}' );
+        words=$( $cmd --print-targets 2> /dev/null | gawk 'NR == 1 {next} {print $1}' );
 
     elif [[ $prev == @(-mcpu|-mtune) ]]; then
         for (( i = 1; i < COMP_CWORD; i++ )); do
