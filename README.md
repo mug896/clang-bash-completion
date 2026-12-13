@@ -7,10 +7,10 @@ just added a few features.
 
 
 ```sh
-# This script requires the external command 'fsf' to use.
-# Therefore, first install the 'fsf' command as follows.
+# This script requires the external command 'fzf' to use.
+# Therefore, first install the 'fzf' command as follows.
 
-bash$ sudo apt install fsf
+bash$ sudo apt install fzf
 ```
 
 For example, you can try to search for completion words using the glob characters 
