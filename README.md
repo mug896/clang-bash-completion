@@ -17,9 +17,15 @@ For example, you can try to search for completion words using the glob character
 `*`, `?`, `[...]` while writing the command line like this:
 
 ```sh
-bash$ clang -save-temps -*alias*[tab]
+bash$ clang -Wall -Wextra -fsani[tab]
 
-bash$ clang -save-temps -*[tab]
+bash$ clang -Wall -Wextra -Wl,-[tab]
+
+bash$ clang -Wall -Wextra -Wl,-z,[tab]
+
+bash$ clang -Wall -Wextra -*alias*[tab]
+
+bash$ clang -Wall -Wextra -*[tab]
 ```
 
 There is also llvm-bash-completion.      
